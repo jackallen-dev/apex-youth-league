@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Apex Youth League | Premier Platform for Youth Player Development</title>
+    <meta
+      name="description"
+      content="Apex Youth League is North America's premier platform for youth soccer player development, featuring elite and academy divisions across the United States and Canada."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --primary: #e31837;
+        --primary-dark: #b8122c;
+        --primary-light: #ff3d5a;
+        --accent: #00a651;
+        --bg: #0a0a0a;
+        --surface: #1a1a1a;
+        --surface-elevated: #242424;
+        --surface-muted: #2e2e2e;
+        --secondary: #111111;
+        --border: #333333;
+        --border-light: #444444;
+        --text: #ffffff;
+        --text-muted: #a0a0a0;
+        --text-subtle: #707070;
+        --container: 1280px;
+        --nav-height: 72px;
+        --radius: 8px;
+        --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.4);
+        --shadow-hover: 0 8px 32px rgba(0, 0, 0, 0.6);
+        --transition: 250ms ease;
+      }
+
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+      html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+
+      body {
+        font-family: "Inter", system-ui, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+      }
+
+      a { color: inherit; text-decoration: none; }
+
+      img { max-width: 100%; display: block; }
+
+      .container {
+        width: min(var(--container), 100% - 2rem);
+        margin-inline: auto;
+      }
+
+      .display { font-family: "Barlow Condensed", sans-serif; text-transform: uppercase; letter-spacing: -0.01em; }
+      .label-caps { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--primary); }
+
+      /* Skip link */
+      .skip-link {
+        position: absolute; left: -9999px; z-index: 9999;
+        background: var(--primary); color: #fff; padding: 0.75rem 1rem; border-radius: var(--radius);
+      }
+      .skip-link:focus { left: 1rem; top: 1rem; }
+
+      /* Header */
+      .header {
+        position: sticky; top: 0; z-index: 100;
+        background: rgba(10, 10, 10, 0.95);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--border);
+        box-shadow: 0 2px 20px rgba(0, 0, 0, 0.5);
+      }
+
+      .header-inner {
+        display: flex; align-items: center; justify-content: space-between;
+        height: var(--nav-height);
+      }
+
+      .logo { display: flex; align-items: center; gap: 0.75rem; }
+      .logo-mark {
+        width: 40px; height: 40px; border-radius: 50%;
+        background: var(--primary);
+        display: grid; place-items: center;
+        font-family: "Barlow Condensed", sans-serif;
+        font-weight: 700; font-size: 1.1rem;
+      }
+      .logo-text .name { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 1.1rem; text-transform: uppercase; letter-spacing: 0.05em; }
+      .logo-text .sub { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--text-muted); }
+
+      .nav-desktop { display: none; gap: 0.25rem; }
+      .nav-desktop a {
+        padding: 0.5rem 0.75rem;
+        font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;
+        color: var(--text-muted); transition: color var(--transition);
+      }
+      .nav-desktop a:hover, .nav-desktop a.active { color: var(--text); }
+      .nav-desktop a.active { color: var(--primary); }
+
+      .menu-toggle {
+        display: flex; align-items: center; justify-content: center;
+        width: 40px; height: 40px; background: none; border: none;
+        color: var(--text); cursor: pointer;
+      }
+
+      .mobile-nav {
+        display: none; border-top: 1px solid var(--border);
+        background: var(--surface); padding: 1rem 0;
+      }
+      .mobile-nav.open { display: block; }
+      .mobile-nav a {
+        display: block; padding: 0.75rem 1rem;
+        font-size: 0.85rem; font-weight: 600; text-transform: uppercase;
+        color: var(--text); border-bottom: 1px solid var(--border);
+      }
+      .mobile-nav a:hover { color: var(--primary); }
+
+      @media (min-width: 1024px) {
+        .nav-desktop { display: flex; }
+        .menu-toggle { display: none; }
+      }
+
+      /* Buttons */
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center;
+        padding: 0.75rem 1.5rem; border-radius: var(--radius);
+        font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;
+        transition: all var(--transition); cursor: pointer; border: none;
+      }
+      .btn-primary { background: var(--primary); color: #fff; }
+      .btn-primary:hover { background: var(--primary-light); }
+      .btn-secondary { background: transparent; color: #fff; border: 1px solid var(--border-light); }
+      .btn-secondary:hover { border-color: var(--primary); color: var(--primary); }
+      .btn-ghost { background: transparent; color: var(--text-muted); padding: 1rem 1.5rem; }
+      .btn-ghost:hover { color: var(--text); border-bottom: 2px solid var(--primary); }
+
+      /* Hero */
+      .hero {
+        position: relative; min-height: 80vh;
+        display: flex; align-items: flex-end;
+        overflow: hidden;
+      }
+      .hero-bg {
+        position: absolute; inset: 0;
+        background:
+          linear-gradient(to top, var(--bg) 0%, rgba(10,10,10,0.6) 50%, rgba(10,10,10,0.3) 100%),
+          linear-gradient(to right, rgba(10,10,10,0.9) 0%, rgba(10,10,10,0.4) 60%, transparent 100%),
+          url("https://images.unsplash.com/photo-1574629810360-7efbc1953d85?w=1920&q=80") center/cover no-repeat;
+      }
+      .hero-content { position: relative; z-index: 1; padding: 8rem 0 4rem; max-width: 48rem; }
+      .hero h1 {
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: clamp(2.5rem, 6vw, 4.5rem);
+        font-weight: 700; line-height: 1; text-transform: uppercase;
+        letter-spacing: -0.02em;
+      }
+      .hero p { margin-top: 1rem; font-size: 1.125rem; color: var(--text-muted); max-width: 36rem; }
+      .hero-actions { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 1rem; }
+
+      /* Quick links bar */
+      .quick-links {
+        background: var(--surface); border-bottom: 1px solid var(--border);
+        overflow-x: auto; white-space: nowrap;
+      }
+      .quick-links-inner { display: flex; }
+
+      /* Sections */
+      section { padding: 4rem 0; }
+      @media (min-width: 768px) { section { padding: 5rem 0; } }
+      @media (min-width: 1024px) { section { padding: 7rem 0; } }
+
+      .section-header { margin-bottom: 2.5rem; }
+      .section-header h2 {
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: clamp(2rem, 4vw, 2.5rem);
+        font-weight: 700; text-transform: uppercase; line-height: 1.1;
+      }
+      .section-header p { margin-top: 1rem; font-size: 1.125rem; color: var(--text-muted); max-width: 40rem; }
+
+      .section-header-row {
+        display: flex; align-items: flex-end; justify-content: space-between;
+        margin-bottom: 2.5rem; flex-wrap: wrap; gap: 1rem;
+      }
+
+      /* Cards */
+      .card {
+        background: var(--surface); border: 1px solid var(--border);
+        border-radius: var(--radius); overflow: hidden;
+        transition: all var(--transition);
+      }
+      .card:hover { border-color: var(--border-light); box-shadow: var(--shadow-hover); transform: translateY(-4px); }
+
+      .card-img {
+        aspect-ratio: 16/9; background: var(--surface-muted);
+        background-size: cover; background-position: center;
+      }
+
+      .card-body { padding: 1.25rem 1.5rem; }
+      .card-body h3 {
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 1.375rem; font-weight: 600; text-transform: uppercase; margin-top: 0.5rem;
+      }
+      .card-body p { margin-top: 0.5rem; font-size: 0.875rem; color: var(--text-muted); }
+      .card-body time { display: block; margin-top: 0.75rem; font-size: 0.875rem; color: var(--text-subtle); }
+
+      /* Division cards */
+      .division-grid { display: grid; gap: 1.5rem; }
+      @media (min-width: 1024px) { .division-grid { grid-template-columns: 1fr 1fr; } }
+
+      .division-card .card-img { aspect-ratio: 16/7; }
+      .division-card .card-body { padding: 1.5rem 2rem; }
+      .division-card h3 { font-size: 2rem; }
+      .stats-grid {
+        display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem;
+        margin-top: 1.5rem;
+      }
+      @media (min-width: 640px) { .stats-grid { grid-template-columns: repeat(4, 1fr); } }
+      .stat-value { font-family: "Barlow Condensed", sans-serif; font-size: 1.75rem; font-weight: 700; color: var(--primary); }
+      .stat-label { font-size: 0.8rem; color: var(--text-subtle); margin-top: 0.25rem; }
+
+      /* News layout */
+      .news-grid { display: grid; gap: 1.5rem; }
+      @media (min-width: 1024px) { .news-grid { grid-template-columns: 2fr 1fr; } }
+
+      .featured-news {
+        position: relative; border-radius: var(--radius); overflow: hidden;
+        min-height: 400px; display: flex; align-items: flex-end;
+      }
+      .featured-news-bg {
+        position: absolute; inset: 0;
+        background:
+          linear-gradient(to top, var(--bg) 0%, rgba(10,10,10,0.5) 60%, transparent 100%),
+          url("https://images.unsplash.com/photo-1529900748604-07564a03e7a6?w=1200&q=80") center/cover;
+      }
+      .featured-news-content { position: relative; z-index: 1; padding: 2rem; }
+      .featured-news h3 {
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: clamp(1.5rem, 3vw, 2.5rem);
+        font-weight: 700; text-transform: uppercase; line-height: 1.15;
+      }
+
+      .news-list a {
+        display: block; padding: 1rem 0;
+        border-bottom: 1px solid var(--border);
+        transition: color var(--transition);
+      }
+      .news-list a:hover h4 { color: var(--primary); }
+      .news-list h4 { font-size: 1.05rem; font-weight: 600; transition: color var(--transition); }
+      .news-list time { font-size: 0.8rem; color: var(--text-subtle); margin-top: 0.25rem; display: block; }
+
+      /* Video grid */
+      .video-grid { display: grid; gap: 1.5rem; }
+      @media (min-width: 640px) { .video-grid { grid-template-columns: repeat(2, 1fr); } }
+      @media (min-width: 1024px) { .video-grid { grid-template-columns: repeat(3, 1fr); } }
+
+      .video-card .card-img {
+        position: relative; aspect-ratio: 16/9;
+        background-size: cover; background-position: center;
+      }
+      .play-btn {
+        position: absolute; inset: 0;
+        display: grid; place-items: center;
+      }
+      .play-circle {
+        width: 56px; height: 56px; border-radius: 50%;
+        background: rgba(227, 24, 55, 0.9);
+        display: grid; place-items: center;
+        transition: transform var(--transition);
+      }
+      .video-card:hover .play-circle { transform: scale(1.1); }
+      .play-circle svg { width: 24px; height: 24px; fill: #fff; margin-left: 3px; }
+      .duration {
+        position: absolute; bottom: 0.75rem; right: 0.75rem;
+        background: rgba(0,0,0,0.8); padding: 0.15rem 0.5rem;
+        border-radius: 4px; font-size: 0.75rem; font-weight: 500;
+      }
+
+      /* Schedule / Standings preview */
+      .two-col { display: grid; gap: 2rem; }
+      @media (min-width: 1024px) { .two-col { grid-template-columns: 1fr 1fr; } }
+
+      .match-row {
+        display: grid; gap: 0.5rem;
+        padding: 1rem 0; border-bottom: 1px solid var(--border);
+        font-size: 0.9rem;
+      }
+      @media (min-width: 640px) {
+        .match-row { grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1rem; }
+      }
+      .match-score { font-family: "Barlow Condensed", sans-serif; font-size: 1.5rem; font-weight: 700; text-align: center; }
+      .match-meta { font-size: 0.8rem; color: var(--text-subtle); grid-column: 1 / -1; }
+      .match-live { color: var(--accent); font-weight: 600; display: flex; align-items: center; gap: 0.5rem; justify-content: center; }
+      .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); animation: pulse 1.5s infinite; }
+      @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+      .standings-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+      .standings-table th {
+        text-align: left; padding: 0.75rem 0.5rem;
+        font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em;
+        color: var(--text-muted); border-bottom: 1px solid var(--border);
+      }
+      .standings-table td { padding: 0.75rem 0.5rem; border-bottom: 1px solid rgba(51,51,51,0.5); }
+      .standings-table tr:hover { background: rgba(46,46,46,0.5); }
+      .standings-table .rank { font-family: "Barlow Condensed", sans-serif; font-size: 1.1rem; font-weight: 700; }
+      .standings-table .pts { font-family: "Barlow Condensed", sans-serif; font-size: 1.1rem; font-weight: 700; color: var(--primary); }
+      .standings-table .top4 { background: rgba(46,46,46,0.3); }
+
+      /* CTA Banner */
+      .cta-banner {
+        background: var(--primary); padding: 3rem 0;
+      }
+      .cta-inner {
+        display: flex; flex-direction: column; gap: 1.5rem;
+        align-items: flex-start;
+      }
+      @media (min-width: 768px) {
+        .cta-inner { flex-direction: row; align-items: center; justify-content: space-between; }
+      }
+      .cta-banner h2 {
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: clamp(1.75rem, 3vw, 2.5rem);
+        font-weight: 700; text-transform: uppercase;
+      }
+      .cta-banner p { margin-top: 0.5rem; color: rgba(255,255,255,0.8); max-width: 36rem; }
+
+      /* Footer */
+      .footer {
+        background: var(--secondary); border-top: 1px solid var(--border);
+        padding: 4rem 0 2rem;
+      }
+      .footer-grid {
+        display: grid; gap: 2.5rem;
+        grid-template-columns: 1fr;
+      }
+      @media (min-width: 640px) { .footer-grid { grid-template-columns: repeat(2, 1fr); } }
+      @media (min-width: 1024px) { .footer-grid { grid-template-columns: 1.2fr repeat(4, 1fr); } }
+
+      .footer-col h3 { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--primary); margin-bottom: 1rem; }
+      .footer-col ul { list-style: none; }
+      .footer-col li { margin-bottom: 0.5rem; }
+      .footer-col a { font-size: 0.875rem; color: var(--text-muted); transition: color var(--transition); }
+      .footer-col a:hover { color: var(--text); }
+
+      .footer-bottom {
+        margin-top: 3rem; padding-top: 2rem;
+        border-top: 1px solid var(--border);
+        display: flex; flex-direction: column; gap: 1rem; align-items: center;
+        font-size: 0.875rem; color: var(--text-subtle);
+      }
+      @media (min-width: 640px) {
+        .footer-bottom { flex-direction: row; justify-content: space-between; }
+      }
+      .footer-legal { display: flex; gap: 1.5rem; }
+      .footer-legal a:hover { color: var(--text); }
+
+      .bg-surface { background: var(--surface); }
+
+      /* Panel wrapper */
+      .panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem 1.5rem; }
+
+      /* Tabs */
+      .tabs { display: flex; gap: 0.25rem; border-bottom: 1px solid var(--border); overflow-x: auto; margin-bottom: 1.5rem; }
+      .tab-btn {
+        padding: 0.75rem 1rem; background: none; border: none;
+        font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em;
+        color: var(--text-muted); cursor: pointer; white-space: nowrap;
+        border-bottom: 2px solid transparent; transition: all var(--transition);
+      }
+      .tab-btn.active { color: var(--text); border-bottom-color: var(--primary); }
+      .tab-btn:hover { color: var(--text); }
+      .tab-panel { display: none; }
+      .tab-panel.active { display: block; }
+
+      /* Clubs grid */
+      .clubs-grid { display: grid; gap: 1rem; }
+      @media (min-width: 640px) { .clubs-grid { grid-template-columns: repeat(2, 1fr); } }
+      @media (min-width: 1024px) { .clubs-grid { grid-template-columns: repeat(4, 1fr); } }
+
+      .club-card { padding: 1.25rem; }
+      .club-logo {
+        width: 56px; height: 56px; border-radius: 50%;
+        background: var(--surface-muted); margin-bottom: 0.75rem;
+        display: grid; place-items: center;
+        font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 1.1rem; color: var(--primary);
+      }
+      .club-card h4 { font-family: "Barlow Condensed", sans-serif; font-size: 1.1rem; text-transform: uppercase; }
+      .club-card .location { font-size: 0.85rem; color: var(--text-muted); margin-top: 0.25rem; }
+      .badges { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; }
+      .badge {
+        font-size: 0.7rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em;
+        padding: 0.2rem 0.6rem; border-radius: 999px; background: var(--surface-muted); color: var(--text-muted);
+      }
+
+      /* About stats */
+      .about-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+      @media (min-width: 768px) { .about-stats { grid-template-columns: repeat(4, 1fr); } }
+      .about-stat { text-align: center; padding: 1.5rem; }
+
+      /* Anchor sections hidden offset for sticky nav */
+      [id] { scroll-margin-top: calc(var(--nav-height) + 1rem); }
+    </style>
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <header class="header">
+      <div class="container header-inner">
+        <a href="#" class="logo" aria-label="Apex Youth League home">
+          <div class="logo-mark">AY</div>
+          <div class="logo-text">
+            <div class="name">Apex Youth</div>
+            <div class="sub">League</div>
+          </div>
+        </a>
+
+        <nav class="nav-desktop" aria-label="Main navigation">
+          <a href="#about">About</a>
+          <a href="#divisions">Divisions</a>
+          <a href="#clubs">Clubs</a>
+          <a href="#schedule">Schedule</a>
+          <a href="#standings">Standings</a>
+          <a href="#news">News</a>
+          <a href="#development">Development</a>
+          <a href="#resources">Resources</a>
+        </nav>
+
+        <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="mobileNav" aria-label="Open menu">
+          <svg id="menuIcon" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="mobile-nav" id="mobileNav" aria-label="Mobile navigation">
+        <a href="#about">About</a>
+        <a href="#divisions">Divisions</a>
+        <a href="#clubs">Clubs</a>
+        <a href="#schedule">Schedule</a>
+        <a href="#standings">Standings</a>
+        <a href="#news">News</a>
+        <a href="#development">Development</a>
+        <a href="#resources">Resources</a>
+      </nav>
+    </header>
+
+    <main id="main-content">
+      <!-- Hero -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-bg" role="img" aria-label="Youth soccer teams entering a stadium for a championship tournament"></div>
+        <div class="container hero-content">
+          <p class="label-caps">2025-26 Season</p>
+          <h1 id="hero-title">2026 Summit Cup Opens May 23 as Top Clubs Compete for National Titles</h1>
+          <p>The 2025-26 Apex Youth League season reaches its climax at the Summit Cup in Denver, Colorado, where the finest youth teams across North America battle in single-elimination knockout tournaments.</p>
+          <div class="hero-actions">
+            <a href="#news" class="btn btn-primary">Read Story</a>
+            <a href="#schedule" class="btn btn-secondary">View Schedule</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quick Links -->
+      <div class="quick-links" aria-label="Quick links">
+        <div class="container quick-links-inner">
+          <a href="#news" class="btn btn-ghost">Latest News</a>
+          <a href="#resources" class="btn btn-ghost">Forms &amp; Resources</a>
+          <a href="#about" class="btn btn-ghost">About Apex</a>
+        </div>
+      </div>
+
+      <!-- Divisions -->
+      <section id="divisions">
+        <div class="container">
+          <div class="section-header">
+            <p class="label-caps">Competition Tiers</p>
+            <h2>Two Divisions, One Mission</h2>
+            <p>Structured pathways for every stage of youth development, from regional academies to elite national competition.</p>
+          </div>
+
+          <div class="division-grid">
+            <article class="card division-card">
+              <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?w=800&q=80')" role="img" aria-label="Elite youth soccer training session"></div>
+              <div class="card-body">
+                <h3>Elite Division</h3>
+                <p>The highest level of youth competition in North America</p>
+                <div class="stats-grid">
+                  <div><div class="stat-value">148</div><div class="stat-label">Member Clubs</div></div>
+                  <div><div class="stat-value">780</div><div class="stat-label">Teams</div></div>
+                  <div><div class="stat-value">17,500+</div><div class="stat-label">Players</div></div>
+                  <div><div class="stat-value">12</div><div class="stat-label">Regions</div></div>
+                </div>
+                <a href="#clubs" class="btn btn-secondary" style="margin-top: 1.5rem; font-size: 0.75rem;">Learn More</a>
+              </div>
+            </article>
+
+            <article class="card division-card">
+              <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1517466787929-bc90951f0971?w=800&q=80')" role="img" aria-label="Academy youth soccer match"></div>
+              <div class="card-body">
+                <h3>Academy Division</h3>
+                <p>Creating opportunities for all players to reach their highest potential</p>
+                <div class="stats-grid">
+                  <div><div class="stat-value">235</div><div class="stat-label">Member Clubs</div></div>
+                  <div><div class="stat-value">1,420</div><div class="stat-label">Teams</div></div>
+                  <div><div class="stat-value">26,000+</div><div class="stat-label">Players</div></div>
+                  <div><div class="stat-value">18</div><div class="stat-label">Conferences</div></div>
+                </div>
+                <a href="#clubs" class="btn btn-secondary" style="margin-top: 1.5rem; font-size: 0.75rem;">Learn More</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- News -->
+      <section id="news" class="bg-surface">
+        <div class="container">
+          <div class="section-header-row">
+            <div class="section-header" style="margin-bottom: 0;">
+              <p class="label-caps">News</p>
+              <h2>Latest Headlines</h2>
+            </div>
+            <a href="#news" class="btn btn-ghost" style="display: none;" id="viewAllNews">View All News →</a>
+          </div>
+
+          <div class="news-grid">
+            <a href="#" class="featured-news">
+              <div class="featured-news-bg"></div>
+              <div class="featured-news-content">
+                <p class="label-caps">Tournament</p>
+                <h3>2026 Summit Cup Opens May 23 as Top Clubs Compete for National Titles</h3>
+                <p style="margin-top: 0.75rem; color: var(--text-muted); font-size: 0.95rem;">The 2025-26 season culminates at the Summit Cup in Denver as the best youth teams in the U.S. and Canada compete for national championship honors.</p>
+                <time datetime="2026-05-19" style="display: block; margin-top: 0.75rem; font-size: 0.85rem; color: var(--text-subtle);">May 19, 2026</time>
+              </div>
+            </a>
+
+            <div class="news-list">
+              <a href="#">
+                <h4>Rising Stars Cup 2026: Best XI Selections Revealed</h4>
+                <time datetime="2026-04-28">April 28, 2026</time>
+              </a>
+              <a href="#">
+                <h4>Horizon Fest 2026 to Feature Largest Scouting Event in League History</h4>
+                <time datetime="2026-04-15">April 15, 2026</time>
+              </a>
+              <a href="#">
+                <h4>Apex Announces New Clubs and Conferences Ahead of 2026-27 Season</h4>
+                <time datetime="2026-03-22">March 22, 2026</time>
+              </a>
+              <a href="#">
+                <h4>Coaching Education Program Expands with New Curriculum Modules</h4>
+                <time datetime="2026-03-08">March 8, 2026</time>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Videos -->
+      <section id="media">
+        <div class="container">
+          <div class="section-header">
+            <p class="label-caps">Media</p>
+            <h2>Highlights &amp; Features</h2>
+            <p>Watch the best moments from tournaments, showcases, and development programs across the league.</p>
+          </div>
+
+          <div class="video-grid">
+            <article class="card video-card">
+              <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=600&q=80')">
+                <div class="play-btn"><div class="play-circle"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+                <span class="duration">3:24</span>
+              </div>
+              <div class="card-body">
+                <p class="label-caps">Highlights</p>
+                <h3>Summit Cup Semifinal Highlights — U17 Elite Bracket</h3>
+              </div>
+            </article>
+            <article class="card video-card">
+              <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1522778119026-d647f0596c20?w=600&q=80')">
+                <div class="play-btn"><div class="play-circle"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+                <span class="duration">4:12</span>
+              </div>
+              <div class="card-body">
+                <p class="label-caps">Highlights</p>
+                <h3>Rising Stars Cup Final — U16 Academy Division</h3>
+              </div>
+            </article>
+            <article class="card video-card">
+              <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1551958219-acbc608c6377?w=600&q=80')">
+                <div class="play-btn"><div class="play-circle"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+                <span class="duration">2:45</span>
+              </div>
+              <div class="card-body">
+                <p class="label-caps">Features</p>
+                <h3>Horizon Fest Day 3 — Top Performances</h3>
+              </div>
+            </article>
+            <article class="card video-card">
+              <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1606925797300-0b0889f9e900?w=600&q=80')">
+                <div class="play-btn"><div class="play-circle"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+                <span class="duration">5:30</span>
+              </div>
+              <div class="card-body">
+                <p class="label-caps">Features</p>
+                <h3>Player Development Spotlight — Pathway to Pro</h3>
+              </div>
+            </article>
+            <article class="card video-card">
+              <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1560272564-c83b66b1ad12?w=600&q=80')">
+                <div class="play-btn"><div class="play-circle"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+                <span class="duration">6:18</span>
+              </div>
+              <div class="card-body">
+                <p class="label-caps">Highlights</p>
+                <h3>All-Star Game 2026 — Full Match Recap</h3>
+              </div>
+            </article>
+            <article class="card video-card">
+              <div class="card-img" style="background-image: url('https://images.unsplash.com/photo-1459865274687-595ead653aa5?w=600&q=80')">
+                <div class="play-btn"><div class="play-circle"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div></div>
+                <span class="duration">2:08</span>
+              </div>
+              <div class="card-body">
+                <p class="label-caps">Highlights</p>
+                <h3>Academy Division Regional Qualifier — Best Goals</h3>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Schedule & Standings -->
+      <section id="schedule" class="bg-surface">
+        <div class="container">
+          <div class="section-header">
+            <p class="label-caps">Competition</p>
+            <h2>Schedule &amp; Standings</h2>
+          </div>
+
+          <div class="two-col">
+            <div>
+              <h3 class="display" style="font-size: 1.25rem; margin-bottom: 1rem;">Recent &amp; Upcoming Matches</h3>
+              <div class="panel">
+                <div class="match-row">
+                  <div style="text-align: right;"><strong>Cascade United U17</strong></div>
+                  <div class="match-score">2 – 1</div>
+                  <div><strong>Metro City U17</strong></div>
+                  <div class="match-meta">May 25 · Summit Sports Complex, Denver CO · Summit Cup</div>
+                </div>
+                <div class="match-row">
+                  <div style="text-align: right;"><strong>Sunrise Athletic U16</strong></div>
+                  <div class="match-live"><span class="live-dot"></span> 10:30 AM</div>
+                  <div><strong>Harbor City U16</strong></div>
+                  <div class="match-meta">May 26 · Summit Sports Complex, Denver CO · Summit Cup</div>
+                </div>
+                <div class="match-row">
+                  <div style="text-align: right;"><strong>Desert Storm U15</strong></div>
+                  <div class="match-score">3 – 3</div>
+                  <div><strong>Northern Lights U15</strong></div>
+                  <div class="match-meta">May 24 · Arizona Athletic Grounds, Mesa AZ</div>
+                </div>
+                <div class="match-row">
+                  <div style="text-align: right;"><strong>Metro City U19</strong></div>
+                  <div style="text-align: center; color: var(--text-muted); font-size: 0.9rem;">6:00 PM</div>
+                  <div><strong>Cascade United U19</strong></div>
+                  <div class="match-meta">May 28 · Lakeside Stadium, Chicago IL</div>
+                </div>
+              </div>
+            </div>
+
+            <div id="standings">
+              <h3 class="display" style="font-size: 1.25rem; margin-bottom: 1rem;">Pacific Northwest Conference</h3>
+              <div class="panel" style="overflow-x: auto;">
+                <table class="standings-table">
+                  <thead>
+                    <tr>
+                      <th>#</th><th>Club</th><th>P</th><th>W</th><th>D</th><th>L</th><th>Pts</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="top4"><td class="rank">1</td><td>Cascade United Academy</td><td>18</td><td>14</td><td>2</td><td>2</td><td class="pts">44</td></tr>
+                    <tr class="top4"><td class="rank">2</td><td>Metro City FC Academy</td><td>18</td><td>13</td><td>3</td><td>2</td><td class="pts">42</td></tr>
+                    <tr class="top4"><td class="rank">3</td><td>Harbor City United</td><td>18</td><td>12</td><td>2</td><td>4</td><td class="pts">38</td></tr>
+                    <tr class="top4"><td class="rank">4</td><td>Sunrise Athletic Club</td><td>18</td><td>11</td><td>4</td><td>3</td><td class="pts">37</td></tr>
+                    <tr><td class="rank">5</td><td>Desert Storm FC</td><td>18</td><td>10</td><td>3</td><td>5</td><td class="pts">33</td></tr>
+                    <tr><td class="rank">6</td><td>Northern Lights SC</td><td>18</td><td>8</td><td>5</td><td>5</td><td class="pts">29</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Clubs -->
+      <section id="clubs">
+        <div class="container">
+          <div class="section-header">
+            <p class="label-caps">Directory</p>
+            <h2>Member Clubs</h2>
+            <p>Over 380 member clubs competing across Elite and Academy divisions in 18 regional conferences.</p>
+          </div>
+
+          <div class="tabs" role="tablist" aria-label="Club filters">
+            <button class="tab-btn active" role="tab" aria-selected="true" data-tab="all">All Clubs</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-tab="elite">Elite Division</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-tab="academy">Academy Division</button>
+          </div>
+
+          <div class="tab-panel active" id="panel-all">
+            <div class="clubs-grid">
+              <article class="card club-card" data-division="elite">
+                <div class="club-logo">CU</div>
+                <h4>Cascade United Academy</h4>
+                <p class="location">Portland, OR</p>
+                <div class="badges"><span class="badge">Elite</span><span class="badge">Pacific NW</span></div>
+              </article>
+              <article class="card club-card" data-division="elite">
+                <div class="club-logo">MC</div>
+                <h4>Metro City FC Academy</h4>
+                <p class="location">Chicago, IL</p>
+                <div class="badges"><span class="badge">Elite</span><span class="badge">Great Lakes</span></div>
+              </article>
+              <article class="card club-card" data-division="elite">
+                <div class="club-logo">SA</div>
+                <h4>Sunrise Athletic Club</h4>
+                <p class="location">Miami, FL</p>
+                <div class="badges"><span class="badge">Elite</span><span class="badge">Sunshine</span></div>
+              </article>
+              <article class="card club-card" data-division="academy">
+                <div class="club-logo">NL</div>
+                <h4>Northern Lights SC</h4>
+                <p class="location">Minneapolis, MN</p>
+                <div class="badges"><span class="badge">Academy</span><span class="badge">North</span></div>
+              </article>
+              <article class="card club-card" data-division="academy">
+                <div class="club-logo">CD</div>
+                <h4>Capital District Youth</h4>
+                <p class="location">Richmond, VA</p>
+                <div class="badges"><span class="badge">Academy</span><span class="badge">Mid-Atlantic</span></div>
+              </article>
+              <article class="card club-card" data-division="elite">
+                <div class="club-logo">DS</div>
+                <h4>Desert Storm FC</h4>
+                <p class="location">Phoenix, AZ</p>
+                <div class="badges"><span class="badge">Elite</span><span class="badge">Mountain</span></div>
+              </article>
+              <article class="card club-card" data-division="elite">
+                <div class="club-logo">HC</div>
+                <h4>Harbor City United</h4>
+                <p class="location">Boston, MA</p>
+                <div class="badges"><span class="badge">Elite</span><span class="badge">New England</span></div>
+              </article>
+              <article class="card club-card" data-division="academy">
+                <div class="club-logo">PW</div>
+                <h4>Prairie Wolves SC</h4>
+                <p class="location">Kansas City, MO</p>
+                <div class="badges"><span class="badge">Academy</span><span class="badge">Heartland</span></div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- About -->
+      <section id="about" class="bg-surface">
+        <div class="container">
+          <div class="section-header">
+            <p class="label-caps">About Apex</p>
+            <h2>The Most Elite Platform for Player Development</h2>
+            <p>Reimagining youth soccer through innovation, access, and representation for the next generation of athletes.</p>
+          </div>
+
+          <div style="display: grid; gap: 3rem; align-items: center;" class="two-col">
+            <div>
+              <h3 class="display" style="font-size: 1.5rem; margin-bottom: 1rem;">Youth Soccer Reimagined</h3>
+              <p style="color: var(--text-muted); margin-bottom: 1rem;">Launched in 2020, Apex Youth League is the most comprehensive platform for youth player development in North America. With a commitment to innovation and providing access and representation, Apex players receive world-class training and coaching as they prepare for their futures, both in soccer and in life.</p>
+              <p style="color: var(--text-muted);">Our league brings together professional academies, elite independent clubs, and regional development programs under unified technical standards.</p>
+            </div>
+            <div class="card-img" style="border-radius: var(--radius); aspect-ratio: 4/3; background-image: url('https://images.unsplash.com/photo-1526232761682-d26e03ac148e?w=800&q=80');" role="img" aria-label="Youth athletes participating in a structured training session"></div>
+          </div>
+
+          <div class="about-stats" style="margin-top: 3rem;">
+            <div class="card about-stat"><div class="stat-value">383</div><div class="stat-label">Member Clubs</div></div>
+            <div class="card about-stat"><div class="stat-value">2,200</div><div class="stat-label">Teams</div></div>
+            <div class="card about-stat"><div class="stat-value">43,500+</div><div class="stat-label">Players</div></div>
+            <div class="card about-stat"><div class="stat-value">2</div><div class="stat-label">Divisions</div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Development -->
+      <section id="development">
+        <div class="container">
+          <div class="section-header">
+            <p class="label-caps">Development</p>
+            <h2>Building Tomorrow's Athletes</h2>
+            <p>Comprehensive programs designed to elevate every aspect of youth soccer development.</p>
+          </div>
+
+          <div style="display: grid; gap: 1.5rem;" class="two-col">
+            <article class="card" style="padding: 2rem;">
+              <h3 class="display" style="font-size: 1.25rem;">Player Pathways</h3>
+              <p style="margin-top: 0.75rem; color: var(--text-muted); font-size: 0.95rem;">Structured progression routes from academy competition through elite showcases to collegiate and professional opportunities.</p>
+            </article>
+            <article class="card" style="padding: 2rem;">
+              <h3 class="display" style="font-size: 1.25rem;">Coaching Education</h3>
+              <p style="margin-top: 0.75rem; color: var(--text-muted); font-size: 0.95rem;">Professional development modules covering technical standards, sports psychology, analytics, and inclusive coaching practices.</p>
+            </article>
+            <article class="card" style="padding: 2rem;">
+              <h3 class="display" style="font-size: 1.25rem;">Talent Identification</h3>
+              <p style="margin-top: 0.75rem; color: var(--text-muted); font-size: 0.95rem;">National scouting events and evaluation frameworks connecting top performers with college, professional, and national team opportunities.</p>
+            </article>
+            <article class="card" style="padding: 2rem;">
+              <h3 class="display" style="font-size: 1.25rem;">Community Programs</h3>
+              <p style="margin-top: 0.75rem; color: var(--text-muted); font-size: 0.95rem;">Grassroots initiatives bringing soccer access, coaching resources, and development opportunities to underserved communities.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Resources -->
+      <section id="resources" class="bg-surface">
+        <div class="container">
+          <div class="section-header">
+            <p class="label-caps">Resources</p>
+            <h2>Forms &amp; Resources</h2>
+            <p>Rules, regulations, player forms, safety policies, and insurance documentation for all league participants.</p>
+          </div>
+
+          <div class="two-col">
+            <div class="panel">
+              <h3 class="display" style="font-size: 1.1rem; margin-bottom: 1rem;">Rules &amp; Regulations</h3>
+              <ul style="list-style: none;">
+                <li style="padding: 0.75rem 0; border-bottom: 1px solid var(--border); color: var(--text-muted); font-size: 0.9rem;">Elite Division Rules &amp; Regulations 2025-26</li>
+                <li style="padding: 0.75rem 0; border-bottom: 1px solid var(--border); color: var(--text-muted); font-size: 0.9rem;">Academy Division Code of Conduct</li>
+                <li style="padding: 0.75rem 0; border-bottom: 1px solid var(--border); color: var(--text-muted); font-size: 0.9rem;">Safety &amp; Wellbeing Policy</li>
+                <li style="padding: 0.75rem 0; color: var(--text-muted); font-size: 0.9rem;">Participant Insurance FAQ</li>
+              </ul>
+            </div>
+            <div class="panel">
+              <h3 class="display" style="font-size: 1.1rem; margin-bottom: 1rem;">Player Forms</h3>
+              <ul style="list-style: none;">
+                <li style="padding: 0.75rem 0; border-bottom: 1px solid var(--border); color: var(--text-muted); font-size: 0.9rem;">Player Registration Form</li>
+                <li style="padding: 0.75rem 0; border-bottom: 1px solid var(--border); color: var(--text-muted); font-size: 0.9rem;">High School Participation Letter</li>
+                <li style="padding: 0.75rem 0; border-bottom: 1px solid var(--border); color: var(--text-muted); font-size: 0.9rem;">Medical Release Form</li>
+                <li style="padding: 0.75rem 0; color: var(--text-muted); font-size: 0.9rem;">Elite Division Technical Standards</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <section class="cta-banner" aria-labelledby="cta-title">
+        <div class="container cta-inner">
+          <div>
+            <h2 id="cta-title">Join the Next Generation</h2>
+            <p>Discover member clubs, explore development pathways, and connect with North America's premier youth soccer platform.</p>
+          </div>
+          <a href="#clubs" class="btn btn-secondary" style="border-color: rgba(255,255,255,0.5); shrink: 0;">Explore Clubs</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col">
+            <a href="#" class="logo" style="margin-bottom: 1rem;">
+              <div class="logo-mark">AY</div>
+              <div class="logo-text">
+                <div class="name">Apex Youth</div>
+                <div class="sub">League</div>
+              </div>
+            </a>
+            <p style="font-size: 0.875rem; color: var(--text-muted);">The Premier Platform for Youth Player Development</p>
+          </div>
+          <div class="footer-col">
+            <h3>League</h3>
+            <ul>
+              <li><a href="#about">About Apex</a></li>
+              <li><a href="#divisions">Elite Division</a></li>
+              <li><a href="#divisions">Academy Division</a></li>
+              <li><a href="#clubs">Member Clubs</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3>Competition</h3>
+            <ul>
+              <li><a href="#schedule">Schedule &amp; Scores</a></li>
+              <li><a href="#standings">Standings</a></li>
+              <li><a href="#news">Summit Cup</a></li>
+              <li><a href="#news">Horizon Fest</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3>Development</h3>
+            <ul>
+              <li><a href="#development">Player Pathways</a></li>
+              <li><a href="#development">Coaching Education</a></li>
+              <li><a href="#development">Talent Identification</a></li>
+              <li><a href="#development">Community Programs</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3>Resources</h3>
+            <ul>
+              <li><a href="#resources">Forms &amp; Documents</a></li>
+              <li><a href="#resources">Rules &amp; Regulations</a></li>
+              <li><a href="#resources">Safety &amp; Wellbeing</a></li>
+              <li><a href="#resources">Insurance</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>&copy; 2026 Apex Youth League. All rights reserved.</p>
+          <div class="footer-legal">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Use</a>
+            <a href="#">Accessibility</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Mobile menu
+      const menuToggle = document.getElementById("menuToggle");
+      const mobileNav = document.getElementById("mobileNav");
+      const menuIcon = document.getElementById("menuIcon");
+
+      menuToggle.addEventListener("click", () => {
+        const isOpen = mobileNav.classList.toggle("open");
+        menuToggle.setAttribute("aria-expanded", isOpen);
+        menuToggle.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
+        menuIcon.innerHTML = isOpen
+          ? '<path stroke-linecap="round" d="M6 18L18 6M6 6l12 12"/>'
+          : '<path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/>';
+      });
+
+      // Close mobile nav on link click
+      mobileNav.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+          mobileNav.classList.remove("open");
+          menuToggle.setAttribute("aria-expanded", "false");
+          menuIcon.innerHTML = '<path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/>';
+        });
+      });
+
+      // Club tabs filter
+      const tabBtns = document.querySelectorAll(".tab-btn");
+      const clubCards = document.querySelectorAll(".club-card");
+
+      tabBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          tabBtns.forEach((b) => {
+            b.classList.remove("active");
+            b.setAttribute("aria-selected", "false");
+          });
+          btn.classList.add("active");
+          btn.setAttribute("aria-selected", "true");
+
+          const filter = btn.dataset.tab;
+          clubCards.forEach((card) => {
+            card.style.display =
+              filter === "all" || card.dataset.division === filter ? "" : "none";
+          });
+        });
+      });
+
+      // Show "View All News" on larger screens
+      const viewAllNews = document.getElementById("viewAllNews");
+      if (window.matchMedia("(min-width: 640px)").matches) {
+        viewAllNews.style.display = "inline-flex";
+      }
+
+      // Active nav highlight on scroll
+      const sections = document.querySelectorAll("section[id], div[id='standings']");
+      const navLinks = document.querySelectorAll(".nav-desktop a");
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              navLinks.forEach((link) => {
+                link.classList.toggle("active", link.getAttribute("href") === "#" + entry.target.id);
+              });
+            }
+          });
+        },
+        { rootMargin: "-40% 0px -50% 0px" }
+      );
+
+      sections.forEach((s) => observer.observe(s));
+    </script>
+  </body>
+</html>
